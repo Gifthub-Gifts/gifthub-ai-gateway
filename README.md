@@ -1,8 +1,8 @@
 # gifthub-rust-ai
 
-A lean, multi-provider **LLM gateway** for GiftHub — the Phase 2 "beachhead" of the Rust offload
-roadmap. It pools free-tier LLM quotas behind one OpenAI-shaped interface with failover, so the
-Django app can draft/review product content without an always-on Python worker doing the I/O.
+A lean, multi-provider **LLM gateway** for GiftHub. It connects several AI services through one
+OpenAI-shaped interface. If one fails or reaches its limit, it switches to the next, so the Django
+app can draft and review product content without an always-on Python worker doing the I/O.
 
 **Django stays the system-of-record.** This service never touches the database or Django's ORM — it
 reads jobs from Redis, calls LLM providers, and **POSTs results back to Django over HTTP** (it also
